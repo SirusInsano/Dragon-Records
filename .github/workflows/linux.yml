@@ -1,0 +1,22 @@
+name: Testar servidor Linux
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  server:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 12
+    steps:
+      - name: Instalar servidor e verificar SHA-256
+        run: |
+          curl -fsSL --retry 3 "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/install.sh" -o /tmp/dragon-install.sh
+          sh /tmp/dragon-install.sh
+      - name: Validar MCP, identidade, isolamento e persistência
+        run: |
+          cd "$HOME/.local/share/dragon-records/1.0.0"
+          ./node memory/server.test.mjs
