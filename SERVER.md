@@ -1,10 +1,10 @@
-# Dragon Records Server 1.0.0
+# Dragon Records Server 1.1.0
 
 Um processo sem tela por equipe. Execute na conta do serviço com acesso exclusivo ao diretório de dados. O pacote tem Node, SQLite, o modelo E5 e o servidor MCP. Não precisa do desktop, Obsidian ou AI Memory. Linux requer glibc moderna em x64 ou arm64. No Windows x64 use dragon-records.cmd.
 
 ## Primeira execução
 
-O instalador por comando coloca o programa em ~/.local/share/dragon-records/1.0.0 no Linux e em %LOCALAPPDATA%\DragonRecordsServer\1.0.0 no Windows. Se extrair manualmente, use ./dragon-records no diretório extraído. A pasta de dados padrão é ~/.dragon-records-server. Use --home com o mesmo caminho absoluto em todos os comandos para escolher outra, inclusive para hospedar várias equipes em portas diferentes.
+O instalador por comando coloca o programa em ~/.local/share/dragon-records/1.1.0 no Linux e em %LOCALAPPDATA%\DragonRecordsServer\1.1.0 no Windows. Se extrair manualmente, use ./dragon-records no diretório extraído. A pasta de dados padrão é ~/.dragon-records-server. Use --home com o mesmo caminho absoluto em todos os comandos para escolher outra, inclusive para hospedar várias equipes em portas diferentes.
 
 ```sh
 dragon-records init
@@ -61,3 +61,31 @@ A conexão MCP autoriza consultas e gravações. Para enviar conversas automatic
 - DRAGON_RECORDS_TEAM_PROJECT é o mesmo identificador nas máquinas da equipe, com letras ASCII, dígitos, hífen e sublinhado.
 
 Com essas variáveis, o hook utiliza a equipe no lugar do cofre pessoal e ignora diretórios fora da pasta autorizada. Só configure esse ambiente para clientes de trabalho. O prefixo [privado] pula um turno. Perguntas, respostas e sugestões de aprendizado da equipe podem ser vistas por todos os membros. Não inclua segredos. Em falha de rede o turno pode não ser registrado. A instalação do servidor por si só não copia conversas do desktop.
+
+## Atualização automática do servidor
+
+A partir da versão 1.1, `dragon-records service install` inicia o servidor com supervisão automática. Para testar em primeiro plano use `dragon-records watch`. O comando `serve` continua manual. Para migrar da 1.0, faça backup, remova o serviço antigo com `service remove`, instale o novo pacote, mantenha a mesma pasta de dados e execute `service install` com as mesmas opções. Não repita `init`.
+
+O supervisor consulta o GitHub 30 segundos após iniciar e a cada seis horas. Só aplica uma versão estável mais nova acompanhada de manifesto compatível assinado com Ed25519. O pacote é verificado por tamanho e SHA-256 antes da extração em `updates`. A troca interrompe as conexões por alguns instantes. Reconecte o cliente se necessário. Se a nova versão não sinalizar que iniciou em dois minutos, o supervisor tenta a anterior. A reversão é do executável. Preserve backups dos dados antes de migrar. Versões antigas podem continuar ocupando disco. Mantenha o pacote original que inicia o supervisor.
+
+```sh
+dragon-records update status
+dragon-records update check
+dragon-records update off
+dragon-records update on
+```
+
+A consulta manual verifica o manifesto sem instalar. A pausa vale para as próximas verificações. O servidor continua atendendo durante falhas de download. O instalador do desktop e os modelos do Ollama têm atualização separada.
+
+## Geração no servidor
+
+Para ativar a fila, instale e inicie o Ollama no mesmo host com um modelo local de texto. Substitua MODELO pelo nome exato retornado pelo primeiro comando.
+
+```sh
+dragon-records learn models
+dragon-records learn on MODELO
+dragon-records learn status
+dragon-records learn off
+```
+
+Os novos turnos enviados por hooks são resumidos em segundo plano. O serviço mantém uma página de memória recente em Sínteses por projeto. Edite a página à mão para interromper as substituições. Verifique os links antes de confiar em um resumo. A geração pode ser pausada sem apagar a fila. O comando MCP records_status mostra contagens e falhas. O perfil de preferências acompanha o usuário entre projetos da mesma equipe. Use records_profile para consultar, excluir preferências do perfil ou desativar por projeto.
