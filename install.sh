@@ -3,8 +3,8 @@ set -eu
 umask 077
 [ "$(uname -s)" = Linux ] || { echo "Use Linux"; exit 1; }
 case "$(uname -m)" in
-  x86_64) arch=x64; expected=d33923cf42329a613f2f340444ba7f69257e68c14f5bcd0ff55238d867064c0d ;;
-  aarch64|arm64) arch=arm64; expected=a5d7a94d0186a7eb3d3567d7e0f31d1b426050f6691bd98102270e00b2ed92e6 ;;
+  x86_64) arch=x64; expected=bd59d8667bee44df8a88722c49fb1ad3fbd46e1897d5d4c7f6176a6899799797 ;;
+  aarch64|arm64) arch=arm64; expected=8773631d006190df88df597572334a728b1619701c09cc90bba9ed6b00130653 ;;
   *) echo "Arquitetura indisponível"; exit 1 ;;
 esac
 base=${DRAGON_RECORDS_INSTALL:-"$HOME/.local/share/dragon-records"}

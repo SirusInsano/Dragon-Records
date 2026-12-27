@@ -7,7 +7,7 @@ $tmp=Join-Path $base ([Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $tmp -Force | Out-Null
 $file=Join-Path $tmp 'server.zip'
 Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/SirusInsano/Dragon-Records/releases/download/v1.0.0/DragonRecords-Server-1.0.0-Windows-x64.zip' -OutFile $file
-if((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne 'dac9d3a4f7849f1ff7a9317b33ad0691185b840e8b4b5c324c4e448421851a53'){throw "SHA256 incorreto"}
+if((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne 'ffdf57636864b341ea7b7deb1ca495ad4bba0adf84871f693eddd583479a00df'){throw "SHA256 incorreto"}
 $app=Join-Path $tmp 'app'
 New-Item -ItemType Directory -Path $app | Out-Null
 & "$env:SystemRoot\System32\tar.exe" -xf $file -C $app
@@ -18,6 +18,6 @@ Move-Item -LiteralPath $app -Destination $dest
 Remove-Item -LiteralPath $file
 Remove-Item -LiteralPath $tmp
 $path=[Environment]::GetEnvironmentVariable('Path','User')
-if(($path -split ';') -notcontains $dest){[Environment]::SetEnvironmentVariable('Path',($dest+';'+$path),'User')}
+if(!$env:DRAGON_RECORDS_INSTALL -and ($path -split ';') -notcontains $dest){[Environment]::SetEnvironmentVariable('Path',($dest+';'+$path),'User')}
 $env:Path=$dest+';'+$env:Path
 Write-Output "Instalado em $dest. Execute dragon-records init para criar a equipe."
