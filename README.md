@@ -1,9 +1,23 @@
 <p align="center"><img src="dragon-records.svg" width="96" alt=""></p>
 <h1 align="center">Dragon Records</h1>
 <p align="center">Suas notas e conversas em uma pasta Markdown que suas IAs podem consultar.</p>
-<p align="center"><strong><a href="https://github.com/SirusInsano/Dragon-Records/releases/download/v1.1.0/DragonRecords-Setup-1.1.0-Windows-x64.exe">Baixar instalador para Windows x64</a></strong> · <a href="https://github.com/SirusInsano/Dragon-Records/releases/download/v1.1.0/DragonRecords-Portable-1.1.0-Windows-x64.zip">ZIP portátil</a> · <a href="https://github.com/SirusInsano/Dragon-Records/releases/download/v1.1.0/SHA256SUMS.txt">SHA-256</a></p>
+<p align="center"><strong><a href="https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.0/DragonRecords-Setup-1.2.0-Windows-x64.exe">Baixar instalador para Windows x64</a></strong> · <a href="https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.0/DragonRecords-Portable-1.2.0-Windows-x64.zip">ZIP portátil</a> · <a href="https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.0/SHA256SUMS.txt">SHA-256</a></p>
 
-[Verificação dos pacotes Linux x64 e ARM64](https://github.com/SirusInsano/Dragon-Records/actions/workflows/linux.yml) · [Notas da versão](https://github.com/SirusInsano/Dragon-Records/releases/tag/v1.1.0)
+[Verificação dos pacotes Linux x64 e ARM64](https://github.com/SirusInsano/Dragon-Records/actions/workflows/linux.yml) · [Notas da versão](https://github.com/SirusInsano/Dragon-Records/releases/tag/v1.2.0)
+
+## Bibliotecas conectadas
+
+Em **Cofre e IAs → Bibliotecas conectadas**, escolha as pastas de projetos, skills e assets que suas IAs podem consultar. A busca reúne notas e arquivos locais. As bibliotecas são somente leitura e ficam fora do cofre. O computador acompanha mudanças e mantém o índice local. Nenhuma pasta pessoal vem configurada.
+
+O desktop oferece **44 ferramentas MCP**. Use `records_assets` para filtrar arquivos ou comparar imagens, `records_preview` para ver uma miniatura e `records_reuse` para copiar um recurso a pedido do usuário, sem substituir originais. Use `records_read` com `instance` para localizar objetos e IDs em arquivos Roblox compatíveis. As sugestões automáticas dependem dos hooks do cliente. Arquivos grandes ou incompatíveis podem aparecer apenas pelo caminho.
+
+Conecte apenas pastas que as IAs possam consultar. Os clientes podem enviar resultados aos seus provedores. O servidor de equipe mantém suas 41 ferramentas e seu cofre separado.
+
+## Atualizar para a 1.2
+
+- **Windows instalado** — Faça backup do cofre e do perfil, feche o programa e as IAs e execute o instalador 1.2 uma vez sobre a instalação anterior. Confira a pasta do cofre. Deixe selecionada a tarefa de atualização automática para as próximas versões. Ao entrar no Windows, o atualizador consulta a versão estável no GitHub e verifica assinatura do manifesto, tamanho e SHA-256 do instalador. Se os arquivos estiverem em uso, tentará em outro login. Para desativar, execute o instalador novamente e desmarque a tarefa.
+- **ZIP portátil** — A atualização é manual. Feche o programa e os clientes, salve uma cópia de `memory/profiles` e extraia o novo ZIP na mesma pasta mantendo o perfil. Abra `DragonRecords-1.2.exe`.
+- **Servidor 1.1** — O serviço supervisionado ou `watch` recebe a versão estável com as atualizações ativadas. Use `dragon-records update status` para conferir. O comando `serve` permanece manual.
 
 ## Servidor de equipe por terminal
 
@@ -34,11 +48,11 @@ Guarde cada chave separadamente. A conta com acesso de escrita pode editar todas
 
 | Plataforma | Pacote independente |
 | --- | --- |
-| Linux x64 | [Servidor .tar.gz](https://github.com/SirusInsano/Dragon-Records/releases/download/v1.1.0/DragonRecords-Server-1.1.0-Linux-x64.tar.gz) |
-| Linux ARM64 | [Servidor .tar.gz](https://github.com/SirusInsano/Dragon-Records/releases/download/v1.1.0/DragonRecords-Server-1.1.0-Linux-arm64.tar.gz) |
-| Windows x64 | [Servidor .zip](https://github.com/SirusInsano/Dragon-Records/releases/download/v1.1.0/DragonRecords-Server-1.1.0-Windows-x64.zip) |
+| Linux x64 | [Servidor .tar.gz](https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.0/DragonRecords-Server-1.2.0-Linux-x64.tar.gz) |
+| Linux ARM64 | [Servidor .tar.gz](https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.0/DragonRecords-Server-1.2.0-Linux-arm64.tar.gz) |
+| Windows x64 | [Servidor .zip](https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.0/DragonRecords-Server-1.2.0-Windows-x64.zip) |
 
-Para receber atualizações assinadas do servidor, pare o teste em primeiro plano e execute `dragon-records service install`. Na versão 1.0, instale a 1.1 uma vez e reinstale o serviço com o mesmo diretório de dados. Leia o [guia de migração](SERVER.md#atualização-automática-do-servidor).
+Para receber atualizações assinadas do servidor, pare o teste em primeiro plano e execute `dragon-records service install`. Na versão 1.0, instale a 1.2 uma vez e reinstale o serviço com o mesmo diretório de dados. Leia o [guia de migração](SERVER.md#atualização-automática-do-servidor).
 
 ## Organização automática e preferências
 
@@ -54,7 +68,7 @@ Em **Cofre e IAs → Memória e aprendizados** revise sugestões e promova prefe
 
 ## Primeiros passos no desktop
 
-1. No Windows 10 ou 11 de 64 bits, feche seus clientes de IA e abra o instalador **1.1.0**. Escolha onde instalar o aplicativo.
+1. No Windows 10 ou 11 de 64 bits, feche seus clientes de IA e abra o instalador **1.2.0**. Escolha onde instalar o aplicativo.
 2. Escolha uma pasta separada para o cofre. Pode ser uma pasta vazia ou a mesma que você já usa no Obsidian.
 3. Confira os perfis detectados e desmarque aqueles que não usa. **Cada cliente conectado pode ler e editar todas as notas do cofre ativo.** Decida se quer guardar novas conversas e iniciar o serviço com o Windows.
 4. Reabra as IAs e confirme as permissões solicitadas por elas. No Codex, use `/hooks` para revisar os comandos `UserPromptSubmit`, `PostToolUse` e `Stop` do Dragon Records.
@@ -71,7 +85,7 @@ Experimente criar uma nota com “O automóvel ficou sem gasolina”. Pressione 
 
 O instalador procura perfis e caminhos conhecidos. Uma pasta antiga pode aparecer mesmo após remover um aplicativo. O funcionamento dos hooks depende da versão, permissões e eventos de cada cliente. Para outro cliente que aceite MCP local por stdio, copie a configuração em **Cofre e IAs**.
 
-Para mudar a seleção, execute o instalador novamente. Se uma conexão do Dragon Records já aponta para outra cópia do programa, ela é preservada. Confira o relatório `integrations.txt` na pasta `memory/profiles`. Na edição portátil, extraia o ZIP inteiro, abra `DragonRecords-1.1.exe`, escolha o cofre e use `Conectar IAs.cmd` para conectar todos os perfis detectados.
+Para mudar a seleção, execute o instalador novamente. Se uma conexão do Dragon Records já aponta para outra cópia do programa, ela é preservada. Confira o relatório `integrations.txt` na pasta `memory/profiles`. Na edição portátil, extraia o ZIP inteiro, abra `DragonRecords-1.2.exe`, escolha o cofre e use `Conectar IAs.cmd` para conectar todos os perfis detectados.
 
 ## Conversas e privacidade
 
@@ -84,10 +98,10 @@ Para mudar a seleção, execute o instalador novamente. Se uma conexão do Drago
 
 O pacote inclui o Node e o modelo de busca. Obsidian e AI Memory são opcionais. O instalador pode usar a internet para obter o [Microsoft WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) se ele estiver ausente. A edição portátil requer esse componente instalado.
 
-O aplicativo e o instalador ainda não têm assinatura digital. O Windows pode mostrar um aviso de editor desconhecido. Para conferir o download, abra o PowerShell na pasta do arquivo e compare o resultado com [SHA256SUMS.txt](https://github.com/SirusInsano/Dragon-Records/releases/download/v1.1.0/SHA256SUMS.txt).
+O aplicativo e o instalador ainda não têm assinatura digital. O Windows pode mostrar um aviso de editor desconhecido. Para conferir o download, abra o PowerShell na pasta do arquivo e compare o resultado com [SHA256SUMS.txt](https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.0/SHA256SUMS.txt).
 
 ```powershell
-Get-FileHash .\DragonRecords-Setup-1.1.0-Windows-x64.exe -Algorithm SHA256
+Get-FileHash .\DragonRecords-Setup-1.2.0-Windows-x64.exe -Algorithm SHA256
 ```
 
 [Ver todas as versões](https://github.com/SirusInsano/Dragon-Records/releases) · [Relatar um problema sem anexar dados privados](https://github.com/SirusInsano/Dragon-Records/issues)

@@ -1,10 +1,10 @@
-# Dragon Records Server 1.1.0
+# Dragon Records Server 1.2.0
 
 Um processo sem tela por equipe. Execute na conta do serviço com acesso exclusivo ao diretório de dados. O pacote tem Node, SQLite, o modelo E5 e o servidor MCP. Não precisa do desktop, Obsidian ou AI Memory. Linux requer glibc moderna em x64 ou arm64. No Windows x64 use dragon-records.cmd.
 
 ## Primeira execução
 
-O instalador por comando coloca o programa em ~/.local/share/dragon-records/1.1.0 no Linux e em %LOCALAPPDATA%\DragonRecordsServer\1.1.0 no Windows. Se extrair manualmente, use ./dragon-records no diretório extraído. A pasta de dados padrão é ~/.dragon-records-server. Use --home com o mesmo caminho absoluto em todos os comandos para escolher outra, inclusive para hospedar várias equipes em portas diferentes.
+O instalador por comando coloca o programa em ~/.local/share/dragon-records/1.2.0 no Linux e em %LOCALAPPDATA%\DragonRecordsServer\1.2.0 no Windows. Se extrair manualmente, use ./dragon-records no diretório extraído. A pasta de dados padrão é ~/.dragon-records-server. Use --home com o mesmo caminho absoluto em todos os comandos para escolher outra, inclusive para hospedar várias equipes em portas diferentes.
 
 ```sh
 dragon-records init
@@ -75,7 +75,7 @@ dragon-records update off
 dragon-records update on
 ```
 
-A consulta manual verifica o manifesto sem instalar. A pausa vale para as próximas verificações. O servidor continua atendendo durante falhas de download. O instalador do desktop e os modelos do Ollama têm atualização separada.
+A consulta manual verifica o manifesto sem instalar. A pausa vale para as próximas verificações. O servidor continua atendendo durante falhas de download. O instalador do desktop e os modelos do Ollama têm atualização separada. O servidor mantém as 41 ferramentas da equipe. As bibliotecas conectadas e seus arquivos ficam no desktop.
 
 ## Geração no servidor
 
