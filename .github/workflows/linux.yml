@@ -1,4 +1,4 @@
-name: Testar servidor Linux
+name: Testar servidor Linux e macOS
 on:
   workflow_dispatch:
 permissions:
@@ -8,7 +8,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm]
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15, macos-15-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 12
     steps:
@@ -16,7 +16,8 @@ jobs:
         run: |
           curl -fsSL --retry 3 "https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/install.sh" -o /tmp/dragon-install.sh
           sh /tmp/dragon-install.sh
+          "$HOME/.local/bin/dragon-records" help
       - name: Validar MCP, identidade, isolamento e persistência
         run: |
-          cd "$HOME/.local/share/dragon-records/1.2.1"
+          cd "$HOME/.local/share/dragon-records/1.2.2"
           ./node memory/server.test.mjs

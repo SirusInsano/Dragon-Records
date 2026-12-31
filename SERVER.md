@@ -1,10 +1,12 @@
-# Dragon Records Server 1.2.1
+# Dragon Records Server 1.2.2
 
 Um processo sem tela por equipe. Execute na conta do serviço com acesso exclusivo ao diretório de dados. O pacote tem Node, SQLite, o modelo E5 e o servidor MCP. Não precisa do desktop, Obsidian ou AI Memory. Linux requer glibc moderna em x64 ou arm64. No Windows x64 use dragon-records.cmd.
 
+No macOS, o instalador detecta Intel ou Apple Silicon. Use `watch` em primeiro plano para receber atualizações. O gerenciamento com `service install` e `service remove` está disponível em Linux com systemd e em Windows. O pacote de terminal para Mac não inclui a interface do Windows.
+
 ## Primeira execução
 
-O instalador por comando coloca o programa em ~/.local/share/dragon-records/1.2.1 no Linux e em %LOCALAPPDATA%\DragonRecordsServer\1.2.1 no Windows. Se extrair manualmente, use ./dragon-records no diretório extraído. A pasta de dados padrão é ~/.dragon-records-server. Use --home com o mesmo caminho absoluto em todos os comandos para escolher outra, inclusive para hospedar várias equipes em portas diferentes.
+O instalador por comando coloca o programa em ~/.local/share/dragon-records/1.2.2 no Linux e no macOS, e em %LOCALAPPDATA%\DragonRecordsServer\1.2.2 no Windows. Se extrair manualmente, use ./dragon-records no diretório extraído. A pasta de dados padrão é ~/.dragon-records-server. Use --home com o mesmo caminho absoluto em todos os comandos para escolher outra, inclusive para hospedar várias equipes em portas diferentes.
 
 ```sh
 dragon-records init

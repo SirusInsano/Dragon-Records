@@ -1,13 +1,13 @@
 $ErrorActionPreference='Stop'
 if (-not [Environment]::Is64BitOperatingSystem) { throw "Windows x64 necessario" }
 $base=if($env:DRAGON_RECORDS_INSTALL){$env:DRAGON_RECORDS_INSTALL}else{Join-Path $env:LOCALAPPDATA DragonRecordsServer}
-$dest=Join-Path $base '1.2.1'
+$dest=Join-Path $base '1.2.2'
 if(Test-Path -LiteralPath $dest){ throw "Ja existe $dest" }
 $tmp=Join-Path $base ([Guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $tmp -Force | Out-Null
 $file=Join-Path $tmp 'server.zip'
-Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.1/DragonRecords-Server-1.2.1-Windows-x64.zip' -OutFile $file
-if((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne '728d26b9f3c37084bdd222bae8bc1ccc080e8ce0e0554dba575455073ad798a3'){throw "SHA256 incorreto"}
+Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.2/DragonRecords-Server-1.2.2-Windows-x64.zip' -OutFile $file
+if((Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash -ne '79657972e497878f5dd1049c00d929c80474c55742d8a9db22abaac4a1c6553e'){throw "SHA256 incorreto"}
 $app=Join-Path $tmp 'app'
 New-Item -ItemType Directory -Path $app | Out-Null
 & "$env:SystemRoot\System32\tar.exe" -xf $file -C $app
