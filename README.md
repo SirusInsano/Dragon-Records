@@ -1,7 +1,7 @@
 <p align="center"><img src="dragon-records.svg" width="92" alt="Dragão dourado do Dragon Records"></p>
 <h1 align="center">Dragon Records</h1>
 <p align="center">Uma pasta para suas notas, decisões e conversas. Uma memória que suas IAs podem consultar.</p>
-<p align="center"><strong><a href="https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.2/DragonRecords-Setup-1.2.2-Windows-x64.exe">Baixar para Windows</a></strong>　·　<a href="https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.2/DragonRecords-Portable-1.2.2-Windows-x64.zip">ZIP portátil</a>　·　<a href="#servidor-por-terminal">Linux e Mac</a>　·　<a href="https://github.com/SirusInsano/Dragon-Records/releases/tag/v1.2.2">Novidades da 1.2.2</a></p>
+<p align="center"><strong><a href="https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.2/DragonRecords-Setup-1.2.2-Windows-x64-r2.exe">Baixar para Windows</a></strong>　·　<a href="https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.2/DragonRecords-Portable-1.2.2-Windows-x64.zip">ZIP portátil</a>　·　<a href="#servidor-por-terminal">Linux e Mac</a>　·　<a href="https://github.com/SirusInsano/Dragon-Records/releases/tag/v1.2.2">Novidades da 1.2.2</a></p>
 
 ![Observatório do Dragon Records com as notas em órbita de um buraco negro](imagens/universo.png)
 
@@ -13,7 +13,7 @@ O cofre é uma pasta de arquivos Markdown. Você escolhe onde ela fica e pode ab
 
 | Quero… | O que usar |
 | --- | --- |
-| Organizar minhas notas, explorar o mapa e conectar assistentes no PC | [Desktop para Windows 10 ou 11 x64](https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.2/DragonRecords-Setup-1.2.2-Windows-x64.exe) |
+| Organizar minhas notas, explorar o mapa e conectar assistentes no PC | [Desktop para Windows 10 ou 11 x64](https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.2/DragonRecords-Setup-1.2.2-Windows-x64-r2.exe) |
 | Levar o aplicativo em uma pasta | [ZIP portátil para Windows x64](https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.2/DragonRecords-Portable-1.2.2-Windows-x64.zip) |
 | Criar um cofre para uma equipe em Linux, macOS ou Windows | [Servidor por terminal](#servidor-por-terminal) |
 | Usar no Mac ou em outro dispositivo um servidor que já existe | [Conectar minha IA](#conectar-minha-ia-a-uma-equipe) |
@@ -31,11 +31,17 @@ A interface gráfica e as bibliotecas conectadas ficam no **desktop Windows**. O
 Se preferir baixar o instalador pelo Prompt de Comando do Windows, execute na pasta onde quer salvar o arquivo.
 
 ```bat
-curl.exe -fL "https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.2/DragonRecords-Setup-1.2.2-Windows-x64.exe" -o DragonRecords-Setup.exe
+curl.exe -fL "https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.2/DragonRecords-Setup-1.2.2-Windows-x64-r2.exe" -o DragonRecords-Setup.exe
 certutil -hashfile DragonRecords-Setup.exe SHA256
 ```
 
-Compare o resultado com o [SHA-256 do instalador](https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.2/SHA256SUMS.txt). Se corresponder, abra `DragonRecords-Setup.exe`. O Windows pode mostrar um aviso de editor desconhecido. O editor clássico usa WebView2, que o instalador pode baixar da Microsoft.
+Compare o resultado com o [SHA-256 do instalador R2](https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.2/DragonRecords-Setup-1.2.2-Windows-x64-r2.exe.sha256). Se corresponder, abra `DragonRecords-Setup.exe`. O Windows pode mostrar um aviso de editor desconhecido. O editor clássico usa WebView2, que o instalador pode baixar da Microsoft.
+
+### Se a instalação antiga mostrou “DeleteFile falhou, código 5”
+
+Feche o Dragon Records e os clientes de IA, inclusive na bandeja do Windows. Se o instalador anterior ainda estiver aberto e **Tentar novamente** não funcionar, cancele. Não ignore o arquivo. Faça uma cópia do cofre e de `memory/profiles` e execute o [instalador R2](https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.2/DragonRecords-Setup-1.2.2-Windows-x64-r2.exe) na mesma pasta do programa. Confirme o caminho do cofre que você já usa. Não é necessário desinstalar primeiro.
+
+O R2 mantém o `node.exe` quando é idêntico ao do pacote. Se o Windows ainda bloquear algum componente, reinicie o PC e instale antes de abrir as IAs. Se persistir, confira se o usuário pode gravar na pasta. Quem já usa a 1.2.2 sem erro pode continuar com a instalação atual.
 
 ## Explore seu cofre
 
@@ -142,4 +148,4 @@ Para testar na mesma máquina do servidor, use `http://127.0.0.1:7481/mcp`. Em o
 - **ZIP portátil** requer atualização manual. Feche o aplicativo e os clientes, faça backup e extraia o novo ZIP na mesma pasta preservando o perfil.
 - **Servidor** com `watch` ou serviço supervisionado verifica o manifesto assinado. Consulte `dragon-records update status`. O modo `serve` permanece manual. Veja o [guia de migração](SERVER.md) antes de trocar a instalação.
 
-[Notas de versão](https://github.com/SirusInsano/Dragon-Records/releases) · [Verificar downloads](https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.2/SHA256SUMS.txt) · [Relatar um problema sem anexar dados privados](https://github.com/SirusInsano/Dragon-Records/issues)
+[Notas de versão](https://github.com/SirusInsano/Dragon-Records/releases) · [Verificar o R2](https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.2/DragonRecords-Setup-1.2.2-Windows-x64-r2.exe.sha256) · [Verificar os pacotes originais](https://github.com/SirusInsano/Dragon-Records/releases/download/v1.2.2/SHA256SUMS.txt) · [Relatar um problema sem anexar dados privados](https://github.com/SirusInsano/Dragon-Records/issues)
